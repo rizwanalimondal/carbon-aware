@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Understand, track and lower your personal carbon footprint with simple inputs and personalised actions." />
+  <title>Carbon Aware — know your footprint, act on it</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Carbon&nbsp;Aware</span>
+      </div>
+      <p class="masthead__tag">Your year, measured in carbon.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: the gauge is the thesis -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow">Personal climate ledger</p>
+        <h1 id="hero-title">Find out where your footprint goes, then watch it drop.</h1>
+        <p class="lede">
+          Answer a handful of questions about how you travel, power your home, eat and throw
+          things away. Carbon Aware turns that into an annual figure, shows you how it sits
+          against where you live, and hands you the few changes that move the needle most.
+        </p>
+        <a class="cta" href="#calculator">Start measuring</a>
+      </div>
+
+      <figure class="hero__gauge" aria-hidden="true">
+        <div class="gauge gauge--demo">
+          <div class="gauge__bar">
+            <div class="gauge__track">
+              <div class="gauge__fill" style="--pct: 64%"></div>
+            </div>
+            <div class="gauge__baseline" style="--at: 100%"><span>baseline</span></div>
+          </div>
+          <div class="gauge__readout">
+            <span class="gauge__num">3.1</span>
+            <span class="gauge__unit">tonnes CO₂e / year</span>
+          </div>
+        </div>
+        <figcaption class="hero__note">A live gauge fills as you answer.</figcaption>
+      </figure>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section id="calculator" class="calc wrap" aria-labelledby="calc-title">
+      <div class="calc__head">
+        <h2 id="calc-title">Build your footprint</h2>
+        <p class="calc__sub">Everything updates instantly. Leave anything you're unsure about blank.</p>
+      </div>
+
+      <div class="calc__grid">
+        <!-- The form. Real form element for keyboard + assistive tech. -->
+        <form id="footprint-form" class="panel form" novalidate aria-describedby="calc-title">
+          <fieldset class="field-group">
+            <legend>Where do you live?</legend>
+            <label class="field">
+              <span class="field__label">Region (sets your comparison baseline)</span>
+              <select name="region" id="region">
+                <option value="global">Global average</option>
+                <option value="india">India</option>
+                <option value="eu">European Union</option>
+                <option value="us">United States</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Getting around</legend>
+            <p class="field-group__hint">Distances per week, except flights which are per year.</p>
+            <div class="field-row">
+              <label class="field">
+                <span class="field__label">Petrol car (km/week)</span>
+                <input type="number" inputmode="numeric" min="0" step="1" name="carPetrolKm" value="120" />
+              </label>
+              <label class="field">
+                <span class="field__label">Diesel car (km/week)</span>
+                <input type="number" inputmode="numeric" min="0" step="1" name="carDieselKm" value="0" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span class="field__label">Electric car (km/week)</span>
+                <input type="number" inputmode="numeric" min="0" step="1" name="carElectricKm" value="0" />
+              </label>
+              <label class="field">
+                <span class="field__label">Bus (km/week)</span>
+                <input type="number" inputmode="numeric" min="0" step="1" name="busKm" value="20" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span class="field__label">Rail (km/week)</span>
+                <input type="number" inputmode="numeric" min="0" step="1" name="railKm" value="30" />
+              </label>
+              <label class="field">
+                <span class="field__label">Short flights (km/year)</span>
+                <input type="number" inputmode="numeric" min="0" step="1" name="flightShortKm" value="1500" />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label">Long-haul flights (km/year)</span>
+              <input type="number" inputmode="numeric" min="0" step="1" name="flightLongKm" value="4000" />
+            </label>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Powering your home</legend>
+            <p class="field-group__hint">Monthly figures from your energy bill.</p>
+            <div class="field-row">
+              <label class="field">
+                <span class="field__label">Electricity (kWh/month)</span>
+                <input type="number" inputmode="numeric" min="0" step="1" name="electricityKwh" value="250" />
+              </label>
+              <label class="field">
+                <span class="field__label">Natural gas (kWh/month)</span>
+                <input type="number" inputmode="numeric" min="0" step="1" name="gasKwh" value="180" />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label">Renewable share of electricity: <output id="renewable-out" for="renewableShare">20%</output></span>
+              <input type="range" min="0" max="100" step="5" name="renewableShare" id="renewableShare" value="20" />
+            </label>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>What you eat</legend>
+            <label class="field">
+              <span class="field__label">Typical diet</span>
+              <select name="dietPattern" id="dietPattern">
+                <option value="meat_heavy">Meat with most meals</option>
+                <option value="meat_medium" selected>Meat a few times a week</option>
+                <option value="pescatarian">Pescatarian</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Waste</legend>
+            <p class="field-group__hint">Rough kilograms per week.</p>
+            <div class="field-row">
+              <label class="field">
+                <span class="field__label">To landfill (kg/week)</span>
+                <input type="number" inputmode="numeric" min="0" step="0.5" name="landfillKg" value="6" />
+              </label>
+              <label class="field">
+                <span class="field__label">Recycled (kg/week)</span>
+                <input type="number" inputmode="numeric" min="0" step="0.5" name="recycledKg" value="3" />
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form__actions">
+            <button type="button" id="reset-btn" class="btn btn--ghost">Reset to defaults</button>
+            <button type="button" id="clear-btn" class="btn btn--ghost">Clear saved data</button>
+          </div>
+        </form>
+
+        <!-- Results. aria-live so screen readers hear updates. -->
+        <aside class="panel results" aria-labelledby="results-title">
+          <h2 id="results-title" class="results__title">Your footprint</h2>
+
+          <div class="gauge" role="img" aria-labelledby="gauge-desc">
+            <div class="gauge__bar">
+              <div class="gauge__track">
+                <div class="gauge__fill" id="gauge-fill" style="--pct: 0%"></div>
+              </div>
+              <div class="gauge__baseline" style="--at: 100%"><span>baseline</span></div>
+            </div>
+            <div class="gauge__readout">
+              <span class="gauge__num" id="total-tonnes">0.0</span>
+              <span class="gauge__unit">tonnes CO₂e / year</span>
+            </div>
+            <p id="gauge-desc" class="gauge__desc" aria-live="polite"></p>
+          </div>
+
+          <h3 class="results__subhead">Where it comes from</h3>
+          <ul class="breakdown" id="breakdown" aria-live="polite"></ul>
+
+          <h3 class="results__subhead">Your highest-impact actions</h3>
+          <p class="results__hint" id="projection" aria-live="polite"></p>
+          <ol class="actions" id="actions" aria-live="polite"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="method wrap" aria-labelledby="method-title">
+      <h2 id="method-title">How the number is built</h2>
+      <p>
+        Each input is multiplied by a published emission factor in kilograms of CO₂e per unit,
+        summed across transport, home energy, diet and waste, then annualised. Comparisons use
+        per-capita regional baselines. Exact factors and sources are listed in the project README.
+        Figures are estimates meant to guide decisions, not audited accounting.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>Carbon Aware · built for Challenge 3 · runs entirely in your browser, no data leaves your device.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

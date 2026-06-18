@@ -1,0 +1,20 @@
+{
+  "name": "carbon-aware",
+  "version": "1.0.0",
+  "description": "Understand, track and lower your personal carbon footprint with simple inputs and personalised actions.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "carbon-footprint",
+    "sustainability",
+    "climate",
+    "calculator"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
